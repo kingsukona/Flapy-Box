@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flap Box | Made by M&A Hashmi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Flap Box</h1>
+        <div class="subtitle">Made by M&A Hashmi</div>
+    </header>
+
+    <!-- Difficulty Selection -->
+    <div id="difficultySelection">
+        <h2>Select Difficulty</h2>
+        <button id="easyBtn">Easy</button>
+        <button id="mediumBtn">Medium</button>
+        <button id="hardBtn">Hard</button>
+    </div>
+
+    <!-- Game Container -->
+    <div id="gameContainer" style="display: none;">
+        <button id="backBtn">Back</button>
+        <canvas id="gameCanvas" width="400" height="600"></canvas>
+        <div id="scoreDisplay">Score: 0</div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" style="display: none;">
+            <h2>Game Over</h2>
+            <p id="finalScore">Score: 0</p>
+            <button id="tryAgainBtn">Try Again</button>
+        </div>
+    </div>
+
+    <!-- 🎹 Classic Piano Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="piano.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Flap Sound -->
+    <audio id="flapSound" src="https://www.soundjay.com/misc/sounds/jump.wav"></audio>
+
+    <!-- Game JS -->
+    <script src="game.js"></script>
+
+    <!-- ✅ Start music on first user interaction -->
+    <script>
+        const bgMusic = clasic sound('bgMusic');
+        let musicStarted = false;
+
+        function startMusic() {
+            if (!musicStarted) {
+                bgMusic.volume = 0.45; // VIP level
+                bgMusic.loop = true;
+                bgMusic.play().catch(() => {
+                    console.log("Click canvas or press Space to start music.");
+                });
+                musicStarted = true;
+            }
+        }
+
+        // Trigger music on first click or space
+        document.addEventListener('keydown', startMusic);
+        document.getElementById('gameCanvas').addEventListener('click', startMusic);
+    </script>
+</body>
+</html>

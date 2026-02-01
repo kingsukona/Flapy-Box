@@ -1,0 +1,125 @@
+/* Global Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #87CEEB 0%, #98FB98 100%);
+    color: #333;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+h1 {
+    margin: 0;
+    font-size: 2.5em;
+    color: #FF4500;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    animation: titlePulse 2s infinite;
+}
+@keyframes titlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+.subtitle {
+    font-size: 1.2em;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Difficulty Selection */
+#difficultySelection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+#difficultySelection h2 {
+    margin-bottom: 10px;
+}
+button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+button:hover {
+    background: #45a049;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Game Container */
+#gameContainer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#backBtn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+}
+canvas {
+    border: 2px solid #FFF;
+    border-radius: 10px;
+    background: #87CEEB;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    filter: blur(0.5px); /* Subtle motion blur for arcade feel */
+}
+#scoreDisplay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5em;
+    color: #FFF;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+}
+
+/* Game Over Screen */
+#gameOverScreen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    color: #333;
+}
+#gameOverScreen h2 {
+    color: red;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    canvas {
+        width: 300px;
+        height: 450px;
+    }
+    h1 {
+        font-size: 2em;
+    }
+    #scoreDisplay {
+        font-size: 1.2em;
+    }
+}
